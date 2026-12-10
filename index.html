@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sai Nivedh S · Security Engineer</title>
+<meta name="claude:search" content="Portfolio of Sai Nivedh S, a final-year cybersecurity student in Chennai, class of 2027. A colourful interactive kolam dot-grid canvas reacts to the cursor, followed by projects in supply chain security, IoT firmware trust and DevSecOps. Similar to a creative developer portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1340'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffb703'/%3E%3Ccircle cx='32' cy='14' r='6' fill='%23ff2e88'/%3E%3Ccircle cx='50' cy='32' r='6' fill='%2300c9a7'/%3E%3Ccircle cx='32' cy='50' r='6' fill='%23ff2e88'/%3E%3Ccircle cx='14' cy='32' r='6' fill='%2300c9a7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1340;--bg2:#251a57;--ink:#fff4dc;--mute:#b9aee0;--card:#2b2063;--line:rgba(255,244,220,.18);
+--pink:#ff2e88;--gold:#ffb703;--teal:#00c9a7;--blue:#4cc9f0;--violet:#9b5de5}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff4dc;--bg2:#ffe8bd;--ink:#241650;--mute:#5d4d8f;--card:#fffaf0;--line:rgba(36,22,80,.2)}}
+:root[data-theme="light"]{--bg:#fff4dc;--bg2:#ffe8bd;--ink:#241650;--mute:#5d4d8f;--card:#fffaf0;--line:rgba(36,22,80,.2)}
+:root[data-theme="dark"]{--bg:#1b1340;--bg2:#251a57;--ink:#fff4dc;--mute:#b9aee0;--card:#2b2063;--line:rgba(255,244,220,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:inherit}
+.hero{position:relative;min-height:100svh;display:grid;align-content:center;padding:clamp(24px,5vw,64px);overflow:hidden;background:radial-gradient(ellipse at 70% 30%,var(--bg2),var(--bg) 70%)}
+#k{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero>*:not(canvas){position:relative;pointer-events:none}
+.hero a,.hero button{pointer-events:auto}
+.name{font:900 clamp(6rem,30vw,25rem)/.8 Unbounded,sans-serif;letter-spacing:-.06em;background:linear-gradient(100deg,var(--pink),var(--gold) 40%,var(--teal) 75%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .03em 0 rgba(0,0,0,.18))}
+.full{font:500 clamp(1rem,2.4vw,1.6rem)/1.3 Unbounded,sans-serif;margin-top:clamp(12px,2vw,24px)}
+.sub{max-width:46ch;color:var(--mute);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font:500 .8rem/1 "DM Mono",monospace;padding:10px 14px;border-radius:99px;border:1.5px solid currentColor;text-decoration:none;background:transparent}
+.chip.p{color:var(--pink)}.chip.g{color:var(--gold)}.chip.t{color:var(--teal)}
+.chip:hover{background:currentColor}.chip:hover span{color:var(--bg)}
+.hint{position:absolute!important;right:clamp(16px,4vw,48px);bottom:clamp(16px,3vw,32px);font:400 .78rem "DM Mono",monospace;color:var(--mute);text-align:right}
+.theme{position:absolute!important;top:clamp(16px,3vw,28px);right:clamp(16px,3vw,28px);font:500 .8rem "DM Mono",monospace;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:10px 14px;cursor:pointer}
+.band{height:14px;background:linear-gradient(90deg,var(--pink) 0 25%,var(--gold) 0 50%,var(--teal) 0 75%,var(--violet) 0)}
+section{max-width:1200px;margin:auto;padding:clamp(48px,8vw,104px) clamp(20px,4vw,48px)}
+h2{font:800 clamp(1.8rem,4.5vw,3.2rem)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;max-width:18ch}
+.lead{color:var(--mute);max-width:56ch;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:36px}
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:28px 28px 28px 6px;padding:26px;overflow:hidden;transition:transform .25s}
+.card:nth-child(even){border-radius:28px 6px 28px 28px}
+.card:hover{transform:rotate(-.7deg) translateY(-4px)}
+.card svg{width:84px;height:84px;margin-bottom:14px;display:block}
+.card h3{font:800 1.15rem/1.2 Unbounded,sans-serif}
+.card p{color:var(--mute);font-size:.95rem;margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font:400 .72rem "DM Mono",monospace;padding:4px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.card a{display:inline-block;margin-top:14px;font:500 .8rem "DM Mono",monospace;color:var(--c)}
+.card::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.16}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;align-items:start}
+.facts{list-style:none;border-top:2px solid var(--ink)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts b{font:500 .8rem "DM Mono",monospace;color:var(--gold)}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:clamp(48px,8vw,88px) 24px calc(32px + env(safe-area-inset-bottom,0px))}
+footer h2{margin:auto;max-width:16ch}
+footer .chips{justify-content:center}
+footer small{display:block;margin-top:40px;font:400 .75rem "DM Mono",monospace;opacity:.7}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="k" aria-hidden="true"></canvas>
+  <button class="theme" id="th" type="button" aria-label="Toggle light and dark theme">light / dark</button>
+  <h1 class="name">SAI</h1>
+  <p class="full">Sai Nivedh S</p>
+  <p class="sub">Final-year cybersecurity student, class of ’27, from Chennai. I break supply chains, sign firmware and teach pipelines to spot trouble before it ships.</p>
+  <div class="chips">
+    <a class="chip p" href="#work"><span>See my work</span></a>
+    <a class="chip g" href="portfolio.html"><span>Enter mission log</span></a>
+    <a class="chip g" href="https://github.com/sainivedhh" target="_blank" rel="noopener"><span>github.com/sainivedhh</span></a>
+    <a class="chip t" href="#hire"><span>Open to internships ’27</span></a>
+  </div>
+  <p class="hint">move to light the kolam<br>click to launch an attack</p>
+</header>
+<div class="band"></div>
+
+<section id="work">
+  <h2>Things I built to catch bad actors</h2>
+  <p class="lead">Five projects across supply chain defence, embedded trust and DevSecOps.</p>
+  <div class="grid">
+    <article class="card" style="--c:var(--pink)">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="14" fill="#ff2e88"/><g fill="#ffb703"><circle cx="42" cy="12" r="8"/><circle cx="72" cy="42" r="8"/><circle cx="42" cy="72" r="8"/><circle cx="12" cy="42" r="8"/></g></svg>
+      <h3>CrateShield</h3>
+      <p>Finds malicious Rust crates by pulling structured signals out of packages, then asking an LLM to reason over them.</p>
+      <div class="tags"><span>Rust</span><span>LLM</span><span>Supply chain</span></div>
+    </article>
+    <article class="card" style="--c:var(--gold)">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><rect x="14" y="14" width="56" height="56" rx="14" fill="none" stroke="#ffb703" stroke-width="6"/><path d="M28 44l10 10 20-24" fill="none" stroke="#00c9a7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>SignedActuator</h3>
+      <p>IoT capstone on an ESP32-S3. Actuators obey only signed commands, ML watches for anomalies, firmware trust is verified.</p>
+      <div class="tags"><span>ESP32-S3</span><span>Signed commands</span><span>Anomaly ML</span></div>
+    </article>
+    <article class="card" style="--c:var(--teal)">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 8l30 16v22c0 16-12 28-30 34C24 74 12 62 12 46V24z" fill="#00c9a7"/><circle cx="42" cy="40" r="10" fill="#1b1340"/><circle cx="42" cy="40" r="4" fill="#ffb703"/></svg>
+      <h3>VulnPilot</h3>
+      <p>AI-assisted vulnerability scanning pipeline. FastAPI service, Trivy scans, Kubernetes deployment.</p>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>K8s</span><span>Trivy</span></div>
+      <a href="https://github.com/sainivedhh/VulnPilot" target="_blank" rel="noopener">view repo ↗</a>
+    </article>
+    <article class="card" style="--c:var(--blue)">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><g fill="#4cc9f0"><circle cx="20" cy="22" r="8"/><circle cx="64" cy="22" r="8"/><circle cx="42" cy="62" r="8"/></g><path d="M20 22L64 22L42 62Z" fill="none" stroke="#ff2e88" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/></svg>
+      <h3>Dependency confusion testbed</h3>
+      <p>Controlled lab that simulates npm supply-chain attacks and detects them. Safe place to attack on purpose.</p>
+      <div class="tags"><span>npm</span><span>Attack simulation</span><span>Detection</span></div>
+    </article>
+    <article class="card" style="--c:var(--violet)">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="30" fill="none" stroke="#9b5de5" stroke-width="6"/><path d="M42 20v22l14 9" fill="none" stroke="#ffb703" stroke-width="6" stroke-linecap="round"/></svg>
+      <h3>AmritaSentinel</h3>
+      <p>Secure software engineering lab project: a monitoring system for industrial equipment, built with security from the first commit.</p>
+      <div class="tags"><span>Secure SDLC</span><span>Industrial monitoring</span></div>
+    </article>
+  </div>
+</section>
+<div class="band"></div>
+
+<section>
+  <div class="about">
+    <div>
+      <h2>Why a kolam?</h2>
+      <p class="lead">In Tamil Nadu, kolams are drawn at the doorstep each morning, one loop around every dot. Security feels the same: patient, structural, and a little different every day. Touch the canvas above. Lines appear only where you move, much like threats.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Studying</span><b>CS, Cyber Security</b></li>
+      <li><span>Where</span><b>Amrita, Chennai</b></li>
+      <li><span>Graduating</span><b>2027</b></li>
+      <li><span>Focus</span><b>Supply chain · embedded · forensics</b></li>
+      <li><span>Also</span><b>CTFs</b></li>
+    </ul>
+  </div>
+</section>
+
+<footer id="hire">
+  <h2>Let’s secure something together</h2>
+  <div class="chips">
+    <a class="chip p" style="color:#b0145f" href="https://github.com/sainivedhh" target="_blank" rel="noopener"><span>github.com/sainivedhh</span></a>
+  </div>
+  <small>Sai Nivedh S · class of ’27</small>
+</footer>
+
+<script>
+'use strict';
+const cv=document.getElementById('k'),cx=cv.getContext('2d');
+const root=document.documentElement;
+let W,H,D,G=40,dots=[],waves=[],mx=-999,my=-999,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HUES=[333,43,170,196,270];
+function size(){D=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+ G=W<600?30:40;dots=[];for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){dots.push({x,y,e:0,h:HUES[(Math.floor(x/G)+Math.floor(y/G))%5]})}}
+addEventListener('resize',size);size();
+function pt(e){const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top}
+addEventListener('pointermove',pt);
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;pt(e);waves.push({x:mx,y:my,r:0,det:false})});
+addEventListener('pointerleave',()=>{mx=my=-999});
+function petal(x,y,s,h,a){cx.fillStyle=`hsla(${h},95%,62%,${a})`;
+ for(let i=0;i<4;i++){cx.save();cx.translate(x,y);cx.rotate(i*Math.PI/2+s*.6);cx.beginPath();cx.ellipse(0,-s*.55,s*.28,s*.55,0,0,6.283);cx.fill();cx.restore()}
+ cx.fillStyle=`hsla(${(h+40)%360},100%,70%,${Math.min(1,a+.2)})`;cx.beginPath();cx.arc(x,y,Math.max(1.4,s*.16),0,6.283);cx.fill()}
+let last=0;
+function tick(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+ const base=getComputedStyle(root).getPropertyValue('--mute').trim()||'#b9aee0';
+ cx.clearRect(0,0,W,H);
+ for(const w of waves){w.r+=dt*(w.det?380:520);if(w.r>Math.max(W,H)*1.1&&!w.det){w.det=true;w.r=0;w.x=W-w.x;w.y=H-w.y}else if(w.det&&w.r>Math.max(W,H)*.6)w.dead=true}
+ waves=waves.filter(w=>!w.dead);
+ for(const d of dots){
+  let target=0;const dx=d.x-mx,dy=d.y-my,m=Math.hypot(dx,dy);
+  if(m<170)target=Math.max(target,1-m/170);
+  let hue=d.h;
+  for(const w of waves){const k=Math.abs(Math.hypot(d.x-w.x,d.y-w.y)-w.r);if(k<46){const v=1-k/46;if(v>target){target=v;if(w.det)hue=196}else if(w.det&&v>.2)hue=196;if(!w.det&&v>.2)hue=(d.h+330)%360}}
+  d.e+=(target-d.e)*Math.min(1,dt*(target>d.e?14:3.5));
+  const s=3+d.e*G*.5;
+  if(d.e<.02){cx.fillStyle=base;cx.globalAlpha=.35;cx.beginPath();cx.arc(d.x,d.y,1.6,0,6.283);cx.fill();cx.globalAlpha=1}
+  else petal(d.x,d.y,s,hue,.35+d.e*.65)}
+ if(!reduce||waves.length)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+if(reduce){addEventListener('pointermove',()=>requestAnimationFrame(tick),{passive:true})}
+// intro: one sweep on load
+setTimeout(()=>waves.push({x:W*.15,y:H*.2,r:0,det:false}),400);
+// theme toggle
+const th=document.getElementById('th');
+th.onclick=()=>{const dark=getComputedStyle(root).getPropertyValue('--bg').trim().toLowerCase()==='#1b1340';root.dataset.theme=dark?'light':'dark'};
+</script>
+</body>
+</html>
